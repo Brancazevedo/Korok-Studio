@@ -198,10 +198,13 @@ dialog.adm::backdrop{background:rgba(0,0,0,.6)}
   <h2>Encomendas</h2>
   <p class="lead">O que está na mesa agora e o que já foi entregue.</p>
   <div class="filters" role="group" aria-label="Filtrar encomendas">
-    <button data-f="todas" aria-pressed="true">Todas</button>
-    <button data-f="producao" aria-pressed="false">Em produção</button>
-    <button data-f="entregue" aria-pressed="false">Entregues</button>
-  </div>
+  <button data-f="todas" aria-pressed="true">Todas</button>
+  <button data-f="funkos">Funkos e personagens</button>
+  <button data-f="games">Games e Geek</button>
+  <button data-f="organizacao">Organização e suportes</button>
+  <button data-f="pets">Pets</button>
+  <button data-f="outros">Outros</button>
+</div>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -246,16 +249,20 @@ dialog.adm::backdrop{background:rgba(0,0,0,.6)}
 
 <script id="app">
 
-const ENCOMENDAS = [
-  {titulo:"Vasos de gato",    preco: "R$ 36,00", status:"entregue", material:"PLA Branco",    cor:"#4f9f3a", foto:"vasos.jpeg", texto:"90mm de diâmetro."},
-  {titulo:"Master Sword na Bonfire",   status:"entregue", material:"PLA Branco",   cor:"#2d3b33", foto:"master_bonfire.jpeg", texto:"10,5cm de altura."},
-  {titulo:"Funko Link Zelda",    status:"entregue", material:"PLA Branco", cor:"#d98b3a", foto:"link.jpeg", texto:"9cm de altura."},
-  {titulo:"Master Sword envelhecida",  status:"entregue", material:"PETG Branco", cor:"#6f7f86", foto:"mastersword_envelhecida.jpeg", texto:"14cm de altura"},
-  {titulo:"Suporte de Relogio",       status:"entregue", material:"PLA Branco",     cor:"#c9a36b", foto:"relogio.jpeg", texto:"Tamanho a depender do modelo do relogio."},
-   {titulo:"Kit Suporte de controle e organizador de Fios",       status:"entregue", material:"PLA Preto", cor:"#c9a36b", foto:"kit_controle.jpeg", texto:"kit com 2 objetos."},
-      {titulo:"Patrick Zoro",   preco: "R$ 75,00",    status:"entregue", material:"PLA Branco",     cor:"#c9a36b", foto:"patrick.jpeg", texto:"9cm de altura."},
+const ENCOMENDAS = [ 
+  {titulo:"Funko Personagem Cyberpunk",  preco: "R$ 70,00",  categoria:"funkos",   status:"entregue", material:"PLA Branco",     cor:"#c9a36b", foto:"cyber.png", texto:"9cm de altura"},
+ {titulo:"Pet no skate",  preco: "R$ 82,90",   categoria:"pets",  status:"entregue", material:"PLA Branco",     cor:"#c9a36b",foto:"charlie.jpeg", texto:"9cm de altura"},
+ {titulo:"Pet Salcicha",   preco: "R$ 107,90",   categoria:"pets",  status:"entregue", material:"PLA Branco",     cor:"#c9a36b", fotos:["dorafrente.jpeg","doralado.jpeg"],  texto:"9cm de altura"},
+ {titulo:"Pet",   preco: "R$ 84,90",   categoria:"pets",  status:"entregue", material:"PLA Preto",     cor:"#c9a36b", foto:"dog1.jpeg",  texto:"9cm de altura"},
+  {titulo:"Vasos de gato",   categoria:"outros", preco: "R$ 36,00", status:"entregue", material:"PLA Branco",    cor:"#4f9f3a", foto:"vasos.jpeg", texto:"90mm de diâmetro."},
+  {titulo:"Master Sword na Bonfire",  categoria:"games", status:"entregue", material:"PLA Branco",   cor:"#2d3b33", foto:"master_bonfire.jpeg", texto:"10,5cm de altura."},
+  {titulo:"Funko Link Zelda",   categoria:"funkos", status:"entregue", material:"PLA Branco", cor:"#d98b3a", foto:"link.jpeg", texto:"9cm de altura."},
+  {titulo:"Master Sword envelhecida", categoria:"games", status:"entregue", material:"PETG Branco", cor:"#6f7f86", foto:"mastersword_envelhecida.jpeg", texto:"14cm de altura"},
+  {titulo:"Suporte de Relogio",   categoria:"organizacao",    status:"entregue", material:"PLA Branco",     cor:"#c9a36b", foto:"relogio.jpeg", texto:"Tamanho a depender do modelo do relogio."},
+   {titulo:"Kit Suporte de controle e organizador de Fios", categoria:"organizacao",      status:"entregue", material:"PLA Preto", cor:"#c9a36b", foto:"kit_controle.jpeg", texto:"kit com 2 objetos."},
+      {titulo:"Patrick Zoro",   preco: "R$ 75,00",   categoria:"funkos", status:"entregue", material:"PLA Branco",     cor:"#c9a36b", foto:"patrick.jpeg", texto:"9cm de altura."},
 {
-  titulo: "Kit Suporte de macbook e fios",
+  titulo: "Kit Suporte de macbook e fios",categoria:"organizacao",
   status: "entregue",
   preco: "R$ 32,00", 
   material: "PLA Preto",
@@ -263,9 +270,15 @@ const ENCOMENDAS = [
   fotos: ["macbook.jpeg", "fios.jpeg"],
   texto: "kit com 2 unidades."
 },     
-       {titulo:"Funko Personagem Cyberpunk",  preco: "R$ 70,00",     status:"entregue", material:"PLA Branco",     cor:"#c9a36b", foto:"cyber.png", texto:"9cm de altura"},
- {titulo:"Funko Dog em skate",  preco: "R$ 82,90",     status:"producao", material:"PLA Branco",     cor:"#c9a36b", foto:"skate.jpeg", texto:"9cm de altura"},
- {titulo:"Funko Salcicha",   preco: "R$ 107,90",    status:"producao", material:"PLA Branco",     cor:"#c9a36b", foto:"salcicha.jpeg", texto:"9cm de altura"},
+    {
+  titulo: "Trio de Dogs",categoria:"pets",
+  status: "producao",
+  preco: "R$ 180,00", 
+  material: "PLA Preto",
+  cor: "#c9a36b",
+  foto:"trio.png",
+  texto: "kit com 3 unidades e 7cm de altura cada"
+},   
 
 ];
 /*DADOS-FIM*/
@@ -275,8 +288,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 let filtro="todas";
 function render(){
   const l=[...ENCOMENDAS]
-    .filter(e=>filtro==="todas"||e.status===filtro);
-
+.filter(e=>filtro==="todas"||(e.categoria||"outros")===filtro);
   $("#grid").innerHTML=l.length?l.map((e,index)=>{
     const fotos=e.fotos?.length ? e.fotos : (e.foto ? [e.foto] : []);
 
