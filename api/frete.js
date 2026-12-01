@@ -2,7 +2,7 @@
 
 const { calcularFrete, FreteError } = require("../lib/frete.js");
 
-const ERRO_API = "Não conseguimos calcular agora. Chame a gente no Instagram.";
+const ERRO_API = "Não foi possível localizar esse CEP para calcular o frete. Confira o CEP ou entre em contato pelo nosso Instagram!";
 
 const RESPOSTAS = {
   CEP_INVALIDO: { status: 400, erro: "CEP inválido. Confira os 8 números e tente de novo." },
